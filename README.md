@@ -91,3 +91,10 @@ The four complete lists are too big to commit. To include that check, put `a0073
 ## License
 
 MIT © SEN LLC
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/prime-race/
+- 📝 記事: https://qiita.com/sen-ltd/items/d1e98733947e7aa0f68f
+<!-- /sen-publish:links -->
