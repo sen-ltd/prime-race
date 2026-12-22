@@ -1,0 +1,22 @@
+{
+  "name": "prime-race",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prime number races (Chebyshev's bias): a mod-24 wheel sieve in plain TypeScript, every prime up to 10^13 walked through the mod 3, 4, 8 and 12 races, and the OEIS tables rechecked.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "race": "node tools/race.mts",
+    "verify": "node tools/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

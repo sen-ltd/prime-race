@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime number races: every prime up to 10^13 through the mod 3, 4, 8 and 12 races</title>
+    <meta
+      name="description"
+      content="Chebyshev's bias rechecked: a mod-24 wheel sieve in plain TypeScript walks every prime up to 10^13 through the mod 3, 4, 8 and 12 prime races and compares the result with the OEIS tables (Leech's 26861, Bays–Hudson's 608981813029, the mod 8 zones)."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' font-weight='700' text-anchor='middle' fill='%23338ced'%3E4k%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Prime number races <span>π(x; 4, 3) vs π(x; 4, 1)</span></h1>
+        <p class="sub">
+          Primes split almost evenly between 4k + 1 and 4k + 3, yet the 4k + 3 primes are ahead nearly all the time.
+          Chebyshev noticed this in 1853. The 4k + 1 primes first take the lead at <b>26,861</b> (Leech, 1957). The 3k + 1 primes
+          first lead at <b>608,981,813,029</b> (Bays &amp; Hudson, 1978). Littlewood proved that the lead changes infinitely often,
+          and Rubinstein and Sarnak (1994) computed how rarely: 4k + 3 leads on a logarithmic density of 0.9959 of all x.
+        </p>
+        <p class="sub">
+          This page counts it again. A <b>mod-24 wheel sieve</b> keeps one bitset per residue class, so a race is a sum of
+          popcounts, and only stretches that come within 2 of a tie are followed prime by prime. Every prime up to
+          <b id="Nlabel">10¹³</b> went through eight races mod 3, 4, 8 and 12. The results are then compared with the OEIS tables.
+        </p>
+        <p class="sub" id="lede"></p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>the race, normalized <span class="dim">— (ln x / √x) · (π(x; q, b) − π(x; q, a)); above 0 = the non-residue b leads</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">race <select id="race"></select></label>
+              <span class="small dim" id="raceNote"></span>
+            </div>
+            <canvas id="chart" width="1280" height="500" aria-label="normalized prime race against log x"></canvas>
+            <div class="tip" id="tip" hidden></div>
+            <div class="legend" id="legend"></div>
+            <p class="small dim" id="chartNote"></p>
+            <details><summary>table</summary><div class="scroll"><table id="curveTable"></table></div></details>
+          </div>
+
+          <h3>zones where a leads <span class="dim">— π(x; q, a) &gt; π(x; q, b), a = 1</span></h3>
+          <div class="panel"><div class="scroll"><table id="zones"></table></div><p class="small dim" id="zonesNote"></p></div>
+
+          <h3>run it here <span class="dim">— the same sieve in a Web Worker</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">up to
+                <select id="liveN">
+                  <option value="1e8">10⁸</option>
+                  <option value="1e9" selected>10⁹</option>
+                  <option value="1e10">10¹⁰ (under a minute)</option>
+                  <option value="2e10">2·10¹⁰</option>
+                </select>
+              </label>
+              <button id="go" class="primary">Run</button>
+            </div>
+            <progress id="prog" max="1" value="0" hidden></progress>
+            <div id="runOut"></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>rechecked <span class="dim">— OEIS tables and comments</span></h3>
+          <div class="panel"><div id="checks" class="scroll"></div></div>
+          <h3>all eight races <span class="dim">— up to N</span></h3>
+          <div class="panel"><div class="scroll"><table id="races"></table></div><p class="small dim">log share: logarithmic density ∫dx/x of the x where a = 1 leads, over [1, N].</p></div>
+        </div>
+      </div>
+
+      <footer>
+        Source, engine and data:
+        <a href="https://github.com/sen-ltd/prime-race">github.com/sen-ltd/prime-race</a> · MIT · SEN LLC
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

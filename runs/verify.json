@@ -1,0 +1,143 @@
+{
+ "N": 10000000000000,
+ "checks": [
+  {
+   "id": "π(10^k)",
+   "what": "prime counting function, k = 1 … 13",
+   "ok": true,
+   "detail": "π(10^11) = 4,118,054,813, π(10^12) = 37,607,912,018, π(10^13) = 346,065,536,839"
+  },
+  {
+   "id": "A091098/9",
+   "what": "primes 4k+1 and 4k+3 below 10^n",
+   "ok": true,
+   "detail": "n = 1 … 13; at 10^13: 173,032,709,183 vs 173,032,827,655"
+  },
+  {
+   "id": "A007350",
+   "what": "where the race 4k−1 vs 4k+1 changes leader",
+   "ok": true,
+   "detail": "all 100,000 terms ≤ 9,362,971,911,457 identical; we have 194,367 up to 10,000,000,000,000, last 9,543,313,015,387"
+  },
+  {
+   "id": "A007351",
+   "what": "where the race 4k−1 vs 4k+1 is tied",
+   "ok": true,
+   "detail": "all 100,000 terms ≤ 9,179,426,334,787 identical; we have 419,467 up to 10,000,000,000,000, last 9,543,313,015,351"
+  },
+  {
+   "id": "A051025",
+   "what": "primes with π(p;4,3) − π(p;4,1) = −1",
+   "ok": true,
+   "detail": "all 100,000 terms ≤ 9,179,426,364,133 identical; we have 418,933 up to 10,000,000,000,000, last 9,543,313,015,309"
+  },
+  {
+   "id": "A096447",
+   "what": "odd primes p with a tie just below p",
+   "ok": true,
+   "detail": "all 10,000 terms ≤ 19,003,040,027 identical; we have 419,467 up to 10,000,000,000,000, last 9,543,313,015,387"
+  },
+  {
+   "id": "A096448",
+   "what": "primes p with π(p−1;4,1) = π(p−1;4,3) − 1",
+   "ok": true,
+   "detail": "all 751 terms ≤ 952,223,539 identical, plus p = 5; we have 419,127 up to 10,000,000,000,000, last 9,543,313,015,463"
+  },
+  {
+   "id": "8 zones (mod 4)",
+   "what": "Shchebetov 2017: the first 8 sign-changing zones",
+   "ok": true,
+   "detail": "194,367 leader changes (last 9,543,313,015,387), 419,467 ties (last 9,543,313,015,351), 418,933 primes at −1 (last 9,543,313,015,309); zone 8 starts at 9,103,362,505,801"
+  },
+  {
+   "id": "A199547",
+   "what": "primes with π(p;4,3) < π(p;4,1)",
+   "ok": true,
+   "detail": "all 1000 terms ≤ 12,362,593 identical (plain walk); 10,407,734,190 such primes up to 10,000,000,000,000"
+  },
+  {
+   "id": "full lists",
+   "what": "the complete OEIS a-files: 8 zones mod 4, 5 zones mod 8",
+   "ok": true,
+   "detail": "A007350: all 194,367 terms, A007351: all 419,467 terms, A051025: all 418,933 terms, A401958: all 396,877 terms identical"
+  },
+  {
+   "id": "A007352",
+   "what": "where the race 3k−1 vs 3k+1 changes leader",
+   "ok": true,
+   "detail": "all 39,215 terms ≤ 6,156,051,951,779 identical; we have 39,215 up to 10,000,000,000,000, last 6,156,051,951,779"
+  },
+  {
+   "id": "A297006",
+   "what": "primes with π(p;3,2) − π(p;3,1) = −1",
+   "ok": true,
+   "detail": "all 84,323 terms ≤ 6,156,051,951,677 identical; we have 84,323 up to 10,000,000,000,000, last 6,156,051,951,677"
+  },
+  {
+   "id": "A401958",
+   "what": "primes with π(p;8,5) − π(p;8,1) = −1",
+   "ok": true,
+   "detail": "all 45,695 terms ≤ 37,335,021,851 identical; we have 396,877 up to 10,000,000,000,000, last 6,209,511,651,289"
+  },
+  {
+   "id": "A297448",
+   "what": "the same, p ≡ 1 (mod 4)",
+   "ok": true,
+   "detail": "all 100,000 terms ≤ 5,295,947,380,357 identical; we have 198,901 up to 10,000,000,000,000, last 6,209,511,651,289"
+  },
+  {
+   "id": "A401958 (x0)",
+   "what": "Jianing Song: the 8 classes mod 24 below 7·10^12",
+   "ok": true,
+   "detail": "30,659,637,567, 30,659,688,364, 30,659,698,140, 30,659,716,342, 30,659,718,072, 30,659,718,286, 30,659,752,652, 30,659,759,379; D(x0) = 50,583; 396,877 terms below x0"
+  },
+  {
+   "id": "A297355",
+   "what": "p ≡ 1 (4) with π(p;12,5) − π(p;12,1) = −1",
+   "ok": true,
+   "detail": "the first OEIS term is 25,726,067,172,577; we find none ≤ 10,000,000,000,000 either"
+  },
+  {
+   "id": "A297357",
+   "what": "p ≡ 1 (3) with π(p;12,7) − π(p;12,1) = −1",
+   "ok": true,
+   "detail": "the first OEIS term is 27,489,101,529,529; we find none ≤ 10,000,000,000,000 either"
+  },
+  {
+   "id": "A275939",
+   "what": "first lead of nk+1 over nk−1: n = 3, 4, 6, 8, 12",
+   "ok": true,
+   "detail": "n = 3: 608,981,813,029, n = 4: 26,861, n = 6: 608,981,813,017 (the mod 3 race without the prime 2), n = 8: none ≤ 10,000,000,000,000 (OEIS 192,252,423,729,713), n = 12: none; 8k+1 vs 8k+3: never"
+  },
+  {
+   "id": "A401958 zones",
+   "what": "Jianing Song: 5 zones below 7·10^12 (start, primes with D < 0, min D, where)",
+   "ok": true,
+   "detail": "588,067,889: 20,777 primes, -57 at 592,258,217; 35,615,130,497: 51,455,838 primes, -1945 at 36,983,065,913; 5,267,226,902,633: 1,034,627,734 primes, -6368 at 5,281,864,004,321; 5,758,938,230,761: 144,262,817 primes, -3808 at 5,760,218,241,977; 6,200,509,945,537: 152,357,215 primes, -4873 at 6,203,954,804,129; total 1,382,724,381 (OEIS 1,382,724,381)"
+  },
+  {
+   "id": "walk 3:1,2 @ 609.0e9",
+   "what": "independent byte-sieve walk of a zone, mod 3",
+   "ok": true,
+   "detail": "608,981,813,029 … 610,968,213,787: 11,678,498 primes with 1 ahead, max lead 1,538 at 609,224,663,413 (614 s from x = 595,662,143,529)"
+  },
+  {
+   "id": "A306891",
+   "what": "primes with π(p;3,2) < π(p;3,1)",
+   "ok": true,
+   "detail": "all 10,000 terms identical (from the walk); 158,663,542 such primes up to 10,000,000,000,000"
+  },
+  {
+   "id": "walk 4:1,3 @ 18.5e9",
+   "what": "independent byte-sieve walk of a zone, mod 4",
+   "ok": true,
+   "detail": "18,465,126,293 … 19,033,524,533: 21,925,136 primes with 1 ahead, max lead 2,719 at 18,699,356,297 (370 s from x = 10,000,000,000)"
+  },
+  {
+   "id": "walk 4:1,3 @ 1488.5e9",
+   "what": "independent byte-sieve walk of a zone, mod 4",
+   "ok": true,
+   "detail": "1,488,478,427,089 … 1,494,617,929,603: 185,419,531 primes with 1 ahead, max lead 9,270 at 1,489,826,836,129 (293 s from x = 1,488,206,168,063)"
+  }
+ ]
+}
